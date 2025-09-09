@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  enhanced-cross-compiler:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: h4ckusaur/enhanced-cross-compiler:latest
+    container_name: enhanced-cross-compiler
+    volumes:
+      # Mount current directory to /workspace for easy file access
+      - .:/workspace
+      # Mount output directory for compiled executables
+      - ./output:/workspace/output
+    working_dir: /workspace
+    # Keep container running for interactive use
+    tty: true
+    stdin_open: true
+    # Set environment variables
+    environment:
+      - WINEPREFIX=/root/.wine-dev
+      - WINDOWS_SDK_DIR=/opt/windows-sdk
+    # Default command - show welcome message
+    command: ["welcome"]

@@ -1,0 +1,48 @@
+# Docker ignore file for Enhanced Cross-Compiler
+# This file excludes unnecessary files from the Docker build context
+
+# Output directory
+output/
+*.exe
+
+# Git files
+.git/
+.gitignore
+
+# Documentation
+*.md
+!DOCKER-README.md
+
+# Scripts (we'll copy them manually)
+*.sh
+!docker-*.sh
+
+# Temporary files
+*.tmp
+*.log
+*.swp
+*.swo
+*~
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+*.o
+*.obj
+*.lib
+*.a
+*.so
+*.dll
+*.dylib
+
+# Backup files
+*.bak
+*.backup
+*.orig
